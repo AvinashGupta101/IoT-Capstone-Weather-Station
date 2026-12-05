@@ -1,1 +1,37 @@
-
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IoT Weather Station</title>
+<script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}
+.card{background:#1e293b;padding:25px;border-radius:15px;margin:15px auto;max-width:350px}
+h1{font-size:24px} .val{font-size:48px;font-weight:bold;color:#38bdf8}
+small{color:#94a3b8} #status{padding:8px;border-radius:20px;background:#334155;display:inline-block}
+</style>
+</head>
+<body>
+<h1>🌦️ IoT Weather Station</h1>
+<p id="status">Connecting...</p>
+<div class="card"><div>Temperature</div><div class="val" id="temp">-- °C</div></div>
+<div class="card"><div>Humidity</div><div class="val" id="hum">-- %</div></div>
+<small>Device: ESP32 + DHT22 | Transport: MQTT (HiveMQ) | Topic: iot/capstone/avinash/weather</small>
+<script>
+const client = mqtt.connect('wss://broker.hivemq.com:8884/mqtt');
+client.on('connect', ()=>{
+  document.getElementById('status').innerText = '● Live Connected';
+  client.subscribe('iot/capstone/avinash/weather');
+});
+client.on('message', (topic, message)=>{
+  try{
+    const data = JSON.parse(message.toString());
+    document.getElementById('temp').innerText = data.temperature + ' °C';
+    document.getElementById('hum').innerText = data.humidity + ' %';
+  }catch(e){}
+});
+client.on('reconnect', ()=>{ document.getElementById('status').innerText = 'Reconnecting...'; });
+</script>
+</body>
+</html>
