@@ -1,6 +1,7 @@
 # IoT Capstone - Smart Weather Station
 
 ESP32 + DHT22 based weather station with MQTT transport and live web dashboard.
+**Live Dashboard:** https://avinashgupta101.github.io/IoT-Capstone-Weather-Station/dashboard/
 
 ## System Architecture
 DHT22 Sensor -> ESP32 -> MQTT (HiveMQ Broker) -> Web Dashboard
